@@ -1,0 +1,67 @@
+{% extends "product/base.html" %}
+{% block title %}Выбор меню на {{ day }}{% endblock %}
+{% block content %}
+    <div class="progress">День {{ progress }}</div>
+    {% if is_admin %}
+        <p>Заполняется для пользователя: {{ target_user.username }}</p>
+        <form method="get" style="margin-bottom: 15px;">
+            <label>Выбрать другого пользователя:</label>
+            <select name="user_id">
+                {% for user in all_users %}
+                    <option value="{{ user.id }}" {% if user.id == target_user.id %}selected{% endif %}>{{ user.username }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit">Сменить</button>
+        </form>
+    {% endif %}
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+    <form method="post">
+        {% csrf_token %}
+        {% if is_admin %}
+            <input type="hidden" name="user_id" value="{{ target_user.id }}">
+        {% endif %}
+        <fieldset>
+            <legend>Салат</legend>
+            {% for salad in items.salads %}
+                <input type="radio" name="salad" value="{{ salad }}" required> {{ salad }}<br>
+            {% endfor %}
+        </fieldset>
+        <fieldset>
+            <legend>Суп</legend>
+            {% for soup in items.soups %}
+                <input type="radio" name="soup" value="{{ soup }}" required> {{ soup }}<br>
+            {% endfor %}
+        </fieldset>
+        <fieldset>
+            <legend>Горячее блюдо</legend>
+            {% for main in items.mains %}
+                <input type="radio" name="main" value="{{ main }}" required> {{ main }}<br>
+            {% endfor %}
+        </fieldset>
+        <fieldset>
+            <legend>Гарнир</legend>
+            {% for side in items.sides %}
+                <input type="radio" name="side" value="{{ side }}" required> {{ side }}<br>
+            {% endfor %}
+        </fieldset>
+        <fieldset>
+            <legend>Выпечка (выберите одну позицию)</legend>
+            {% for pastry in pastries %}
+                <input type="radio" name="pastries" value="{{ pastry }}"
+                       {% if pastry == selected_pastries %}checked{% endif %}> {{ pastry }}<br>
+            {% endfor %}
+        </fieldset>
+        <div>
+            <form method="post" action="{% url 'choose_day' %}">
+                {% csrf_token %}
+                <button type="submit">Далее</button>
+            </form>
+            <form method="post" action="{% url 'random_choice' %}?user_id={{ target_user.id }}" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit" onclick="return confirm('Случайный выбор перезапишет ваше текущее меню на все дни. Продолжить?');">🎲 Случайный выбор</button>
+            </form>
+        </div>
+    </form>
+{% endblock %}

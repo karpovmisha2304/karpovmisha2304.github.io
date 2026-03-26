@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Меню на неделю{% endblock %}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; padding: 0; background: #f9f9f9; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1, h2 { color: #333; }
+        nav { margin-bottom: 20px; }
+        nav a { margin-right: 15px; text-decoration: none; color: #007bff; }
+        nav a:hover { text-decoration: underline; }
+        button, .button { background: #007bff; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; text-decoration: none; display: inline-block; }
+        button:hover, .button:hover { background: #0056b3; }
+        .error { color: red; margin: 10px 0; }
+        fieldset { margin-bottom: 15px; border: 1px solid #ddd; padding: 10px; }
+        legend { font-weight: bold; }
+        .progress { font-weight: bold; margin-bottom: 15px; }
+        hr { margin: 20px 0; }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <a href="{% url 'home' %}">Главная</a>
+            {% if request.session.menu %}
+                <a href="{% url 'choose_day' %}">Выбор меню</a>
+            {% endif %}
+            <a href="{% url 'upload_file' %}">Добавить меню</a>
+        </nav>
+        {% block content %}{% endblock %}
+    </div>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

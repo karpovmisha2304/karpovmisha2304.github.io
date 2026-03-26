@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Выбор блюд на неделю</title>
+</head>
+<body>
+    <h1>Выберите блюда на каждый день</h1>
+    <form method="post">
+        {% csrf_token %}
+        {% for day, items in menu.items %}
+            <fieldset>
+                <legend>{{ day }}</legend>
+
+                <label>Салат:</label><br>
+                {% for salad in items.salads %}
+                    <input type="radio" name="salad_{{ day }}" value="{{ salad }}" required> {{ salad }}<br>
+                {% endfor %}
+
+                <label>Суп:</label><br>
+                {% for soup in items.soups %}
+                    <input type="radio" name="soup_{{ day }}" value="{{ soup }}" required> {{ soup }}<br>
+                {% endfor %}
+
+                <label>Горячее блюдо:</label><br>
+                {% for main in items.mains %}
+                    <input type="radio" name="main_{{ day }}" value="{{ main }}" required> {{ main }}<br>
+                {% endfor %}
+
+                <label>Гарнир:</label><br>
+                {% for side in items.sides %}
+                    <input type="radio" name="side_{{ day }}" value="{{ side }}" required> {{ side }}<br>
+                {% endfor %}
+            </fieldset>
+            <hr>
+        {% endfor %}
+
+        <fieldset>
+            <legend>Выпечка (можно выбрать несколько)</legend>
+            {% for pastry in pastries %}
+                <input type="checkbox" name="pastries" value="{{ pastry }}"> {{ pastry }}<br>
+            {% endfor %}
+        </fieldset>
+
+        <button type="submit">Подтвердить выбор</button>
+    </form>
+</body>
+</html>

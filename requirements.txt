@@ -1,0 +1,8 @@
+asgiref==3.11.1
+Django==6.0.2
+pillow==12.1.0
+sqlparse==0.5.5
+Django>=3.2
+xlrd==1.2.0  # для чтения .xls файлов
+pandas>=1.5.0
+openpyxl>=3.0.10

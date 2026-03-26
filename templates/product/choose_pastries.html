@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Выбор выпечки</title>
+</head>
+<body>
+    <h1>Выберите выпечку (можно несколько)</h1>
+    <form method="post">
+        {% csrf_token %}
+        {% for pastry in pastries %}
+            <input type="checkbox" name="pastries" value="{{ pastry }}"> {{ pastry }}<br>
+        {% endfor %}
+        <button type="submit">Завершить выбор</button>
+    </form>
+</body>
+</html>

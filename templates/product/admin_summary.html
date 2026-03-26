@@ -1,0 +1,52 @@
+{% extends "product/base.html" %}
+{% load custom_filters %}
+{% block title %}Сводка по пользователям{% endblock %}
+{% block content %}
+<h1>Сводка меню для пользователей</h1>
+<table border="1" cellpadding="5">
+    <thead>
+        <tr>
+            <th>Пользователь</th>
+            {% for day in days %}<th>{{ day }}</th>{% endfor %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for user in users %}
+        <tr>
+            <td>{{ user.username }}</td>
+            {% for day in days %}
+            <td>
+                {% with user_dict=user_choices|get_item:user.id %}
+                    {% if user_dict %}
+                        {% with choice=user_dict|get_item:day %}
+                            {% if choice %}
+                                Салат: {{ choice.salad }}<br>
+                                Суп: {{ choice.soup }}<br>
+                                Горячее: {{ choice.main }}<br>
+                                Гарнир: {{ choice.side }}<br>
+                                Выпечка: {{ choice.pastry|default:"-" }}
+                                {% if is_admin %}
+                                    <br><a href="{% url 'choose_day' %}?user_id={{ user.id }}&day={{ day }}">Редактировать</a>
+                                {% endif %}
+                            {% else %}
+                                Не заполнено
+                                {% if is_admin %}
+                                    <br><a href="{% url 'choose_day' %}?user_id={{ user.id }}&day={{ day }}">Заполнить</a>
+                                {% endif %}
+                            {% endif %}
+                        {% endwith %}
+                    {% else %}
+                        Не заполнено
+                        {% if is_admin %}
+                            <br><a href="{% url 'choose_day' %}?user_id={{ user.id }}&day={{ day }}">Заполнить</a>
+                        {% endif %}
+                    {% endif %}
+                {% endwith %}
+            </td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<a href="{% url 'home' %}">На главную</a>
+{% endblock %}

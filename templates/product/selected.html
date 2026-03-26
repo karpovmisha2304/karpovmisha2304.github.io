@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ваш выбор</title>
+</head>
+<body>
+    <h1>Выбранное меню</h1>
+    {% for day, choices in selected.items %}
+        {% if day != 'pastries' %}
+            <h2>{{ day }}</h2>
+            <p>Салат: {{ choices.salad }}</p>
+            <p>Суп: {{ choices.soup }}</p>
+            <p>Горячее: {{ choices.main }}</p>
+            <p>Гарнир: {{ choices.side }}</p>
+        {% endif %}
+    {% endfor %}
+    <h2>Выпечка</h2>
+    <ul>
+        {% for pastry in selected.pastries %}
+            <li>{{ pastry }}</li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'upload_file' %}">Загрузить другой файл</a>
+</body>
+</html>

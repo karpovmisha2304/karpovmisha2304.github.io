@@ -1,0 +1,22 @@
+{% extends "product/base.html" %}
+{% block content %}
+    <h1>Добро пожаловать в конструктор меню</h1>
+    {% if is_admin %}
+        <div>
+            <a href="{% url 'upload_file' %}" class="button">📁 Загрузить меню</a>
+            <a href="{% url 'admin_summary' %}" class="button">📊 Сводка по пользователям</a>
+        </div>
+    {% endif %}
+    <div>
+        {% if week_menu_exists %}
+            {% if has_chosen %}
+                <p>Вы уже заполнили меню на эту неделю.</p>
+                <a href="{% url 'summary' %}" class="button">📋 Посмотреть ваше меню</a>
+            {% else %}
+                <a href="{% url 'choose_day' %}" class="button">🍽️ Выбрать меню</a>
+            {% endif %}
+        {% else %}
+            <p class="error">⚠️ Меню ещё не загружено. Администратор должен загрузить меню.</p>
+        {% endif %}
+    </div>
+{% endblock %}

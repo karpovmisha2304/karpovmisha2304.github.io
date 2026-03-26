@@ -1,0 +1,20 @@
+{% extends "product/base.html" %}
+{% load custom_filters %}
+{% block title %}Ваше меню на неделю{% endblock %}
+{% block content %}
+    <h1>Итоговое меню</h1>
+    {% for day, choices in selected_days.items %}
+        <h2>{{ day }}</h2>
+        <ul>
+            <li>Салат: {{ choices.salad }}</li>
+            <li>Суп: {{ choices.soup }}</li>
+            <li>Горячее: {{ choices.main }}</li>
+            <li>Гарнир: {{ choices.side }}</li>
+            {% if selected_pastries_by_day|get_item:day %}
+                <li>Выпечка: {{ selected_pastries_by_day|get_item:day }}</li>
+            {% endif %}
+        </ul>
+    {% endfor %}
+    <hr>
+    <a href="{% url 'upload_file' %}" class="button">Загрузить другое меню</a>
+{% endblock %}
